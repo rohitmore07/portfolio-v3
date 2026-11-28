@@ -303,7 +303,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div className="flex gap-2">
               <p className="text-neutral-500">• </p>
               <p>
-                I&apos;m a <span className="text-[#BBD0F4] dark:text-black font-bold underline">Full Stack Engineer</span> passionate about building meaningful digital products that combine thoughtful design, clean code and scalable architecture.
+                I&apos;m a <span className="text-[#BBD0F4] dark:text-black font-bold underline">Full Stack Engineer</span> passionate about building intelligent digital products by combining modern software engineering and applied AI.
               </p>
             </div>
             <div className="flex gap-2">

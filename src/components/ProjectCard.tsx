@@ -59,7 +59,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             </div>
           )}
 
-          {project.overlayType === 'insightiq' && (
+          {project.overlayType === 'wayfarer' && (
             <div className="absolute -left-10 -top-10 opacity-0 group-hover:left-[45%] group-hover:top-[35%] group-hover:opacity-100 transition-all duration-700 ease-out pointer-events-none z-10 flex flex-col items-start gap-0.5">
               <svg
                 width="14"
@@ -77,7 +77,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 />
               </svg>
               <span className="bg-sky-500 text-white font-mono text-[8px] px-1 py-0.5 rounded-sm shadow-md font-bold tracking-wide select-none translate-x-2">
-                design
+                AI
               </span>
             </div>
           )}
@@ -87,7 +87,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             className={`border-5 ${
               project.overlayType === 'orgwise' ? 'border-white/30' : 'border-white/20'
             } absolute rounded-xl -right-13 ${
-              project.overlayType === 'insightiq'
+              project.overlayType === 'wayfarer'
                 ? '-bottom-10 group-hover:-right-10 group-hover:-bottom-7'
                 : '-bottom-5 group-hover:-right-10 group-hover:-bottom-3'
             } transition-all duration-200 overflow-hidden shadow-xl`}

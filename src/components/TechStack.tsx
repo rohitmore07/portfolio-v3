@@ -188,7 +188,7 @@ const filterCategories = [
   { id: "all", label: "All" },
   { id: "frontend", label: "Frontend" },
   { id: "backend", label: "Backend" },
-  { id: "design", label: "Design" },
+  { id: "ai", label: "ai" },
   { id: "tools", label: "Tools" },
 ];
 

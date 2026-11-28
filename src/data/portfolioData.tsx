@@ -10,10 +10,23 @@ export interface ProjectItem {
   githubUrl?: string;
   tags: string[];
   gradientClass: string;
-  overlayType: 'orgwise' | 'prsnclink' | 'cvdecode' | 'insightiq';
+  overlayType: 'orgwise' | 'prsnclink' | 'cvdecode' | 'wayfarer';
 }
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'wayfarer',
+    title: 'Wayfarer AI',
+    tagline: 'Timmer with leaderboard and analytics.',
+    description:
+      'An enterprise workforce intelligence platform with headcount, attrition, engagement, hiring analytics and org charts. Includes employee management, validated CSV imports, executive reports and role-based access control.',
+    image: '/wayfarer.png',
+    liveUrl: 'https://wayfarerrai.vercel.app/',
+    githubUrl: 'https://github.com/rohitmore07/Wayfarer',
+    tags: ["Next.js", "TypeScript", "Tailwind CSS","Framer Motion","Zod","Node.js","PostgreSQL","REST API","Multi-Agent AI", "LLM Orchestration","Playwright"],
+    gradientClass: 'bg-linear-to-br from-white via-sky-400 to-slate-950',
+    overlayType: 'wayfarer',
+  },
   {
     id: 'orgwise',
     title: 'Orgwise',
@@ -53,19 +66,6 @@ export const PROJECTS: ProjectItem[] = [
     tags: ["React.js, Typescript","Bun","Express","PostgreSQL","Prisma","Redis","BullMQ","Clerk","Gemini API"],
     gradientClass: 'bg-linear-to-br from-white via-rose-400 to-slate-950',
     overlayType: 'cvdecode',
-  },
-  {
-    id: 'insightiq',
-    title: 'InsightIQ',
-    tagline: 'UI Components gallery',
-    description:
-      'A modern SaaS admin dashboard featuring authentication, user management, analytics and role-based access control.',
-    image: '/insightiq.png',
-    liveUrl: 'https://insight-iq-admin.vercel.app/dashboard',
-    githubUrl: 'https://github.com/rohitmore07/InsightIQ',
-    tags: ["Next.js", "Typescript", "Tailwind CSS", "Redux Toolkit"],
-    gradientClass: 'bg-linear-to-br from-white via-sky-400 to-slate-950',
-    overlayType: 'insightiq',
   },
 ];
 
@@ -319,8 +319,9 @@ export const OPEN_SOURCE_CONTRIBUTIONS: { org: string; prs: OpenSourcePR[] }[] =
         url: 'https://github.com/Get-Concord-AI/concord-mcp/pull/302',
         status: 'merged',
         details: [
-          'Clamped eyedropper color preview tooltip coordinates within viewport boundaries near screen edges.',
-          'Ensured smooth pointer tracking without visual clipping on smaller displays.',
+          'Implemented decision supersession, allowing new task decisions to replace earlier ones with an optional reason.',
+          'Updated task context and inspection workflows to hide superseded decisions by default while preserving historical records.',
+          'Added transactional safeguards to prevent duplicate or invalid decision replacements.'
         ],
       },
       {
@@ -330,19 +331,9 @@ export const OPEN_SOURCE_CONTRIBUTIONS: { org: string; prs: OpenSourcePR[] }[] =
         url: 'https://github.com/Get-Concord-AI/concord-mcp/pull/307',
         status: 'merged',
         details: [
-          'Aligned Help button tooltip styling, delay, and shortcut presentation with other toolbar actions.',
-          'Improved UI polish and keyboard shortcut discoverability.',
-        ],
-      },
-      {
-        repo: 'excalidraw/excalidraw',
-        prNumber: '#11727',
-        title: 'feat: add one-click action to flip arrow direction',
-        url: 'https://github.com/excalidraw/excalidraw/pull/00',
-        status: 'open',
-        details: [
-          'Implemented single-click arrow reversal in the inspector panel while preserving arrowheads and bindings.',
-          'Added intuitive keyboard & toolbar ergonomics for diagramming workflows.',
+          'Added Qwen Code CLI integration to Concord with dedicated harness configuration and version detection.',
+          'Implemented automatic MCP server registration in .qwen/settings.json while preserving existing settings.',
+          'Added adapter status detection and tests for Qwen installation, configuration, and registration.'
         ],
       },
     ],
@@ -357,7 +348,43 @@ export const OPEN_SOURCE_CONTRIBUTIONS: { org: string; prs: OpenSourcePR[] }[] =
         url: 'https://github.com/usebruno/bruno/pull/9810',
         status: 'open',
         details: [
-          'Resolved contrast and token inheritance issues for Button text colors across light and dark themes.',
+          'Extended the Bruno Apps context API with runtime.unset() to remove previously stored runtime variables.',
+          'Implemented variable removal across request-level and collection-level apps using Redux state management.',
+          'Updated app scripting documentation and added tests covering variable removal, missing keys, and collection isolation.'
+        ],
+      },
+    ],
+  },
+  {
+    org: 'Figranium',
+    prs: [
+      {
+        repo: 'figranium/figranium',
+        prNumber: '#536',
+        title: 'feat(auth): add optional TOTP two-factor authentication with recovery..',
+        url: 'https://github.com/figranium/figranium/pull/536',
+        status: 'merged',
+        details: [
+          'Implemented optional TOTP-based two-factor authentication with authenticator app enrollment and secure login verification.',
+          'Added single-use recovery codes, replay protection, failed-attempt lockouts, and account recovery workflows.',
+          'Implemented encrypted authenticator secret storage using MASTER_KEY and added comprehensive authentication tests.'
+        ],
+      },
+    ],
+  },
+  {
+    org: 'Zynd AI',
+    prs: [
+      {
+        repo: 'zyndai/platform',
+        prNumber: '#163',
+        title: 'cards: show priced "Can help with" topics with a Request link',
+        url: 'https://github.com/zyndai/platform/pull/163',
+        status: 'merged',
+        details: [
+          'Introduced priced expertise topics on public profile cards with support for multiple currency formats.',
+          'Built reusable HelpChip components that display service pricing and link directly to the owner’s booking page.',
+          'Added price parsing, validation, and profile-quality handling while preserving existing unpriced topics.'
         ],
       },
     ],

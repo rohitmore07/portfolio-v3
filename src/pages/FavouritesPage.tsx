@@ -13,9 +13,9 @@ const MOVIES = [
     desc: 'A journey through space and time to save humanity.',
   },
   {
-    title: 'Fight Club',
-    creator: 'Dir. David Fincher',
-    desc: 'An insomniac office worker and a devil-may-care soapmaker form an underground fight club.',
+    title: 'Oppenheimer',
+    creator: 'Dir. Christopher Nolan',
+    desc: 'The story of J. Robert Oppenheimer and his role in developing the atomic bomb during World War II.',
   },
   {
     title: 'The Social Network',
@@ -33,9 +33,9 @@ const MOVIES = [
     desc: 'A young cameraman accidentally falls into a surreal, infinite maze of empty office rooms.',
   },
   {
-    title: 'Shutter Island',
-    creator: 'Dir. Martin Scorsese',
-    desc: 'A U.S. Marshal investigates the disappearance of a murderer who escaped from a hospital.',
+    title: 'Inception',
+    creator: 'Dir. Christopher Nolan',
+    desc: 'A skilled thief who steals secrets through dream-sharing technology is given a chance to erase his past by planting an idea in someone\'s mind.',
   },
 ];
 
