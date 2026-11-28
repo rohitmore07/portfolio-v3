@@ -17,9 +17,9 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'wayfarer',
     title: 'Wayfarer AI',
-    tagline: 'Timmer with leaderboard and analytics.',
+    tagline: 'AI-powered multi-agent travel planner.',
     description:
-      'An enterprise workforce intelligence platform with headcount, attrition, engagement, hiring analytics and org charts. Includes employee management, validated CSV imports, executive reports and role-based access control.',
+      '🏝️ An AI-powered travel planner that generates personalized itineraries with flights, stays, weather forecasts and per-person budget breakdowns. Features an interactive chat planner, day-by-day trip workspaces, offline route maps and budget tracking.',
     image: '/wayfarer.png',
     liveUrl: 'https://wayfarerrai.vercel.app/',
     githubUrl: 'https://github.com/rohitmore07/Wayfarer',
@@ -30,9 +30,9 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'orgwise',
     title: 'Orgwise',
-    tagline: 'Timmer with leaderboard and analytics.',
+    tagline: 'Enterprise workforce intelligence platform.',
     description:
-      'An enterprise workforce intelligence platform with headcount, attrition, engagement, hiring analytics and org charts. Includes employee management, validated CSV imports, executive reports and role-based access control.',
+      '📁 An enterprise workforce intelligence platform with headcount, attrition, engagement, hiring analytics and org charts. Includes employee management, validated CSV imports, executive reports and role-based access control.',
     image: '/orgwise.png',
     liveUrl: 'https://orgwisee.vercel.app/',
     githubUrl: 'https://github.com/rohitmore07/orgwise',
@@ -43,9 +43,9 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'prsnclink',
     title: 'Prsnclink',
-    tagline: 'Private in-browser media compressor SaaS.',
+    tagline: 'Digital identity and professional profile platform.',
     description:
-            'Digital identity platform for creating personalized professional profiles and shareable digital business cards with instant publishing, QR code sharing and PNG export.' 
+            '👽 Digital identity platform for creating personalized professional profiles and shareable digital business cards with instant publishing, QR code sharing and PNG export.' 
             ,
     image: '/prsnclink.png',
     liveUrl: 'https://prsnclink.vercel.app/',
@@ -57,9 +57,9 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'cvdecode',
     title: 'CVDecode',
-    tagline: 'Create nostalgic photo cards in seconds.',
+    tagline: 'AI-powered resume analysis and ATS optimization.',
     description:
-      'A retro photo card generator with customizable colors, vintage fonts, themes, dates, and captions. Create and download aesthetic photo cards.',
+      '📝 AI-powered resume analyzer that scores ATS compatibility, highlights improvements and delivers career insights to help job seekers build stronger resumes and land interviews.',
     image: '/cvdecode.png',
     liveUrl: 'https://cvdecode.vercel.app/',
     githubUrl: 'https://github.com/rohitmore07/CVDecode',
