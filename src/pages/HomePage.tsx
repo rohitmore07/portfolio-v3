@@ -420,7 +420,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               className="w-full h-full"
               target="_blank"
               rel="noopener noreferrer"
-              href="https://x.com/rohittmore"
+              href="https://x.com/roheetmore"
             >
               <div className="w-full h-full flex items-center justify-center md:justify-start md:px-3 gap-2 border-x border-[#272727] dark:border-neutral-200 border-dashed cursor-pointer hover:bg-white/2 dark:hover:bg-black/2 transition-all duration-200 group">
                 <div className="size-10 rounded-lg border-2 border-[#272727] dark:border-neutral-200 flex justify-center items-center bg-white/2 dark:bg-black/2 hover:bg-white/3 shrink-0">
