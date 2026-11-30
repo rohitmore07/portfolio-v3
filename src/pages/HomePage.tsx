@@ -5,7 +5,7 @@ import { ProjectCard } from '../components/ProjectCard';
 import { GitHubActivity } from '../components/GitHubActivity';
 import { HighlightsMarquee } from '../components/HighlightsMarquee';
 import { Contribution } from '../components/Contribution';
-import { TechStack } from "../components/TechStack";
+import { TechStack } from '../components/TechStack';
 import { playPopSound, TECH_PIANO_FREQUENCIES } from '../utils/sound';
 import { RoutePath } from '../components/Navbar';
 
@@ -46,6 +46,29 @@ const riseVariants = {
     },
   },
 };
+
+const LINE = 'border-[#272727] dark:border-neutral-200 border-dashed';
+// Breaks out of the centered column and spans the full viewport width.
+const FULL_WIDTH = 'pointer-events-none absolute left-1/2 w-screen -translate-x-1/2';
+
+/** Shaded 20px band with dashed top/bottom lines, full viewport width. */
+const SectionBand: React.FC = () => (
+  <div className="relative h-5 w-full">
+    <div className={`${FULL_WIDTH} inset-y-0 border-y bg-white/2 dark:bg-black/2 ${LINE}`} />
+  </div>
+);
+
+/** band (h-5) -> heading row (h-12) -> dashed line underneath. All in normal flow. */
+const SectionHeader: React.FC<{ title: string; action?: React.ReactNode }> = ({ title, action }) => (
+  <div className="w-full">
+    <SectionBand />
+    <div className="relative h-12 px-3 flex items-center justify-between">
+      <h2 className="font-instrument text-3xl text-white dark:text-black">{title}</h2>
+      {action}
+      <div className={`${FULL_WIDTH} bottom-0 border-b ${LINE}`} />
+    </div>
+  </div>
+);
 
 function MorphingRoleText() {
   const [index, setIndex] = useState(0);
@@ -143,39 +166,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   }, [selectedCategory]);
 
   return (
-    <div className="bg-[#0F0E0E] dark:bg-[#ffffff] w-full min-h-screen flex justify-center relative">
-      {/* Full-viewport horizontal dashed architectural guide lines */}
-<div className="absolute border-t w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 top-46 sm:top-66 pointer-events-none" />
-<div className="absolute border-y h-5 bg-white/2 dark:bg-black/2 w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 top-84 sm:top-106 pointer-events-none" />
-<div className="absolute border-t w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 top-101 sm:top-123 pointer-events-none" />
-<div className="absolute border-y h-5 bg-white/2 dark:bg-black/2 w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 top-180 sm:top-173 pointer-events-none" />
-<div className="absolute border-t w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 top-196 sm:top-190 pointer-events-none" />
-<div className="absolute border-t w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 top-211 sm:top-205 pointer-events-none" />
-<div className="absolute border-y h-5 bg-white/2 dark:bg-black/2 w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 top-211 sm:top-205 pointer-events-none" />
-<div className="absolute border-t w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 top-228 sm:top-222 pointer-events-none" />
-<div className="absolute border-y h-5 bg-white/2 dark:bg-black/2 w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 top-688 md:top-457 lg:top-490 pointer-events-none" />
-<div className="absolute border-t w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 top-703.5 md:top-475 lg:top-508 pointer-events-none" />
-<div className="absolute border-y h-5 bg-white/2 dark:bg-black/2 w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 top-765 md:top-507 lg:top-553 pointer-events-none" />
-<div className="absolute border-t w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 top-781 md:top-525 lg:top-570 pointer-events-none" />
-<div className="absolute border-y h-5 bg-white/2 dark:bg-black/2 w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 lg:top-575 md:top-567 top-824.5 pointer-events-none" />
-<div className="absolute border-t w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 top-841.5 md:top-586 lg:top-593 pointer-events-none" />
-<div className="absolute border-y h-5 bg-white/2 dark:bg-black/2 w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 lg:top-637 md:top-629 top-886 pointer-events-none" />
-<div className="absolute border-t w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 lg:top-654 md:top-647 top-904 pointer-events-none" />
-<div className="absolute border-y h-5 bg-white/2 dark:bg-black/2 w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 top-956 sm:top-710 pointer-events-none" />
-<div className="hidden md:block absolute border-y h-5 bg-white/2 dark:bg-black/2 w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 top-775 pointer-events-none" />
-<div className="hidden md:block absolute border-t w-screen border-[#272727] dark:border-neutral-200 border-dashed left-0 top-807 pointer-events-none" />
-
-      {/* Center Column (max-w-200 = 800px) */}
+    <div className="bg-[#0F0E0E] dark:bg-[#ffffff] w-full min-h-screen flex justify-center relative overflow-x-clip">
+      {/* Center Column (max-w-200 = 800px).
+          No flex gap here: the dashed bands must sit flush against the content. */}
       <motion.div
         variants={pageVariants}
         initial={prefersReducedMotion ? 'show' : 'hidden'}
         animate="show"
-        className="w-full max-w-200 border-x border-[#272727] dark:border-neutral-200 border-dashed px-4 sm:px-6 md:px-2 py-3 min-h-screen flex flex-col gap-2 mt-10 z-15 mb-5 mx-auto"
+        className="w-full max-w-200 border-x border-[#272727] dark:border-neutral-200 border-dashed px-4 sm:px-6 md:px-2 py-3 min-h-screen flex flex-col mt-10 z-15 mb-5 mx-auto"
       >
         {/* Banner GIF */}
         <motion.div
           variants={riseVariants}
-          className="w-full h-32 sm:h-52 overflow-hidden relative z-0 rounded-xs"
+          className="w-full h-32 sm:h-52 overflow-hidden relative z-0 rounded-xs mb-2"
         >
           <img
             alt="profile img"
@@ -296,10 +299,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
         {/* About Section */}
         <motion.div variants={riseVariants} className="w-full flex flex-col">
-          <div className="w-full h-10 mt-5 flex items-center px-3">
-            <p className="font-instrument text-3xl text-white dark:text-black">About</p>
-          </div>
-          <div className="w-full h-76 sm:h-48 py-2 px-3 flex flex-col justify-center text-white dark:text-black font-inter gap-3 text-sm sm:text-[16px]">
+          <SectionHeader title="About" />
+          <div className="w-full py-6 px-3 flex flex-col justify-center text-white dark:text-black font-inter gap-3 text-sm sm:text-[16px] sm:min-h-48">
             <div className="flex gap-2">
               <p className="text-neutral-500">• </p>
               <p>
@@ -316,11 +317,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </motion.div>
 
         {/* Contact Grid Section */}
-        <motion.div variants={riseVariants} className="w-full h-25 mt-8 gap-1 flex flex-col">
-          <div className="w-full h-10 px-3">
-            <p className="font-instrument text-3xl text-white dark:text-black">Contact</p>
-          </div>
-          <div className="w-full h-full grid grid-cols-5 gap-1">
+        <motion.div variants={riseVariants} className="w-full flex flex-col">
+          <SectionHeader title="Contact" />
+          <div className="w-full h-15 grid grid-cols-5 gap-1">
             {/* GitHub */}
             <a
               className="w-full h-full"
@@ -548,42 +547,44 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </motion.div>
 
         {/* Projects Section */}
-        <motion.div variants={riseVariants} className="w-full min-h-130 mt-4">
-          <div className="flex px-3 items-center w-full h-10 justify-between">
-            <p className="font-instrument text-3xl text-white dark:text-black">Projects</p>
-            <a
-              href="/projects"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/projects');
-              }}
-            >
-              <div className="flex gap-1 items-center group cursor-pointer px-2 py-1">
-                <p className="font-inter text-sm text-neutral-500 dark:text-black group-hover:text-white transition-all duration-200 dark:group-hover:text-black">
-                  View all
-                </p>
-                <svg
-                  stroke="currentColor"
-                  fill="currentColor"
-                  strokeWidth="0"
-                  viewBox="0 0 512 512"
-                  className="text-neutral-500 -rotate-45 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white transition-all duration-200 dark:group-hover:text-black"
-                  height="1em"
-                  width="1em"
-                >
-                  <path
-                    fill="none"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="48"
-                    d="m268 112 144 144-144 144m124-144H100"
-                  />
-                </svg>
-              </div>
-            </a>
-          </div>
+        <motion.div variants={riseVariants} className="w-full">
+          <SectionHeader
+            title="Projects"
+            action={
+              <a
+                href="/projects"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/projects');
+                }}
+              >
+                <div className="flex gap-1 items-center group cursor-pointer px-2 py-1">
+                  <p className="font-inter text-sm text-neutral-500 dark:text-black group-hover:text-white transition-all duration-200 dark:group-hover:text-black">
+                    View all
+                  </p>
+                  <svg
+                    stroke="currentColor"
+                    fill="currentColor"
+                    strokeWidth="0"
+                    viewBox="0 0 512 512"
+                    className="text-neutral-500 -rotate-45 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white transition-all duration-200 dark:group-hover:text-black"
+                    height="1em"
+                    width="1em"
+                  >
+                    <path
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="48"
+                      d="m268 112 144 144-144 144m124-144H100"
+                    />
+                  </svg>
+                </div>
+              </a>
+            }
+          />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 -mx-1 mt-1 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 -mx-1 pt-3 pb-6 gap-5">
             {PROJECTS.map((project, idx) => {
               const gridBorders = [
                 'border-b border-dashed md:border-r border-[#272727] dark:border-neutral-200',
@@ -602,37 +603,35 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
         </motion.div>
 
-        {/* Tech Stack */}
+        {/* Tech Stack
+            NOTE: replace the heading inside TechStack.tsx with <SectionHeader title="Tech Stack" />
+            and remove its fixed h-* / margin-top on the wrapper. */}
         <TechStack />
 
         {/* GitHub Activity Section */}
-        <motion.div variants={riseVariants} className="w-full h-57 px-3">
-          <div className="w-full h-12 flex items-center">
-            <p className="font-instrument text-3xl text-white dark:text-black">GitHub Activity</p>
-          </div>
-          <div className="mt-2">
+        <motion.div variants={riseVariants} className="w-full">
+          <SectionHeader title="GitHub Activity" />
+          <div className="px-3 pt-3 pb-6">
             <GitHubActivity />
           </div>
         </motion.div>
 
-        {/* Highlights Section */}
+        {/* Highlights Section
+            NOTE: replace the heading inside HighlightsMarquee.tsx with <SectionHeader title="Highlights" />. */}
         <motion.div variants={riseVariants}>
           <HighlightsMarquee />
         </motion.div>
 
+        {/* Contribution
+            NOTE: replace the heading inside Contribution.tsx with <SectionHeader title="Contribution" />. */}
         <motion.div variants={riseVariants} className="pl-3 sm:pl-4">
-  <Contribution />
-</motion.div>
+          <Contribution />
+        </motion.div>
 
         {/* Scrolled Too Far CTA Section */}
-        <motion.div
-          variants={riseVariants}
-          className="w-full h-69 px-3 mt-6 flex flex-col gap-2"
-        >
-          <div className="w-full h-11 flex items-center">
-            <p className="font-instrument text-3xl text-white dark:text-black">Scrolled Too Far</p>
-          </div>
-          <div className="flex w-full h-53 lg:h-60 lg:mt-0 -mt-1 items-center justify-center gap-4 flex-col">
+        <motion.div variants={riseVariants} className="w-full">
+          <SectionHeader title="Scrolled Too Far" />
+          <div className="flex w-full px-3 py-10 items-center justify-center gap-4 flex-col">
             <p className="font-inter text-[21px] text-center tracking-tight text-neutral-400 dark:text-neutral-600">
               If you&apos;ve read this far, you might be interested in what I do.
             </p>
@@ -669,7 +668,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         {/* Monkey D. Luffy Quote Section */}
         <motion.div
           variants={riseVariants}
-          className="w-full min-h-55 px-3 -mt-2 lg:mt-4 md:mt-10 flex justify-center"
+          className="w-full min-h-55 px-3 mt-4 md:mt-10 flex justify-center"
         >
           <div className="w-full rounded-lg px-6 flex flex-col items-center justify-center gap-3 relative">
             <svg
@@ -696,13 +695,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
         </motion.div>
 
-        <div className="w-full" />
-        <div className="w-screen -mx-4 opacity-100 sm:opacity-0 h-5 bg-white/2 dark:bg-black/2 border-y border-dashed border-[#272727] dark:border-neutral-200" />
+        {/* Closing band before footer */}
+        <div className="mt-6">
+          <SectionBand />
+        </div>
 
         {/* Footer */}
         <motion.div
           variants={riseVariants}
-          className="w-full h-30 -mt-4 flex items-center justify-center flex-col font-inter gap-2 -mb-3"
+          className="w-full py-8 flex items-center justify-center flex-col font-inter gap-2"
         >
           <p className="text-neutral-500 dark:text-neutral-400 text-xs sm:text-sm">
             Designed &amp; Developed by{' '}
