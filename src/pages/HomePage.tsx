@@ -19,7 +19,7 @@ const TECH_CATEGORIES: { id: TechCategory; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'frontend', label: 'Frontend' },
   { id: 'backend', label: 'Backend' },
-  { id: 'design', label: 'Design' },
+  { id: 'ai', label: 'AI' },
   { id: 'tools', label: 'Tools' },
 ];
 

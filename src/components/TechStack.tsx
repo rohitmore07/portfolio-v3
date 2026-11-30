@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import {
   SiJavascript,
@@ -19,7 +18,7 @@ import {
   SiNextdotjs,
   SiNodedotjs,
 } from "react-icons/si";
-import { FiGithub } from "react-icons/fi";
+import { FiGithub, FiSearch, FiCpu } from "react-icons/fi";
 import { playNote, setupAudioUnlock } from "../utils/sound";
 
 interface TechItem {
@@ -135,6 +134,29 @@ const techItems: TechItem[] = [
     icon: SiJsonwebtokens,
     color: "group-hover:text-[#fb015b]",
   },
+  // ---- AI ----
+  {
+    name: "RAG",
+    href: "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+    categories: ["ai"],
+    icon: FiSearch,
+    color: "group-hover:text-[#F59E0B]",
+  },
+  {
+    name: "Agents",
+    href: "https://www.anthropic.com/engineering/building-effective-agents",
+    categories: ["ai"],
+    icon: FiCpu,
+    color: "group-hover:text-[#A855F7]",
+  },
+  {
+    name: "pgvector",
+    href: "https://github.com/pgvector/pgvector",
+    categories: ["ai", "backend"],
+    icon: SiPostgresql,
+    color: "group-hover:text-[#336791]",
+  },
+  // ---- Tools ----
   {
     name: "Git",
     href: "https://git-scm.com",
@@ -159,7 +181,7 @@ const techItems: TechItem[] = [
   {
     name: "Figma",
     href: "https://figma.com",
-    categories: ["design"],
+    categories: ["tools"],
     icon: SiFigma,
     color: "group-hover:text-[#F24E1E]",
   },
@@ -188,7 +210,7 @@ const filterCategories = [
   { id: "all", label: "All" },
   { id: "frontend", label: "Frontend" },
   { id: "backend", label: "Backend" },
-  { id: "ai", label: "ai" },
+  { id: "ai", label: "AI" },
   { id: "tools", label: "Tools" },
 ];
 

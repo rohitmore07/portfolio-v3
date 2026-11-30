@@ -23,7 +23,7 @@ export const PROJECTS: ProjectItem[] = [
     image: '/wayfarer.png',
     liveUrl: 'https://wayfarerrai.vercel.app/',
     githubUrl: 'https://github.com/rohitmore07/Wayfarer',
-    tags: ["Next.js", "TypeScript", "Tailwind CSS","Framer Motion","Zod","Node.js","PostgreSQL","REST API","Multi-Agent AI", "LLM Orchestration","Playwright"],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Zod", "Node.js", "PostgreSQL", "REST API", "Multi-Agent AI", "LLM Orchestration", "Playwright"],
     gradientClass: 'bg-linear-to-br from-white via-sky-400 to-slate-950',
     overlayType: 'wayfarer',
   },
@@ -36,7 +36,7 @@ export const PROJECTS: ProjectItem[] = [
     image: '/orgwise.png',
     liveUrl: 'https://orgwisee.vercel.app/',
     githubUrl: 'https://github.com/rohitmore07/orgwise',
-    tags: ["Next.js","TypeScript","Recharts","NestJS","Prisma","Tailwind CSS","PostgreSQL","Neon Auth","Groq"],
+    tags: ["Next.js", "TypeScript", "Recharts", "NestJS", "Prisma", "Tailwind CSS", "PostgreSQL", "Neon Auth", "Groq"],
     gradientClass: 'bg-linear-to-br from-white via-lime-400 to-slate-950',
     overlayType: 'orgwise',
   },
@@ -45,8 +45,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Prsnclink',
     tagline: 'Digital identity and professional profile platform.',
     description:
-            '👽 Digital identity platform for creating personalized professional profiles and shareable digital business cards with instant publishing, QR code sharing and PNG export.' 
-            ,
+      '👽 Digital identity platform for creating personalized professional profiles and shareable digital business cards with instant publishing, QR code sharing and PNG export.'
+    ,
     image: '/prsnclink.png',
     liveUrl: 'https://prsnclink.vercel.app/',
     githubUrl: 'https://github.com/rohitmore07/PRSNC',
@@ -63,13 +63,13 @@ export const PROJECTS: ProjectItem[] = [
     image: '/cvdecode.png',
     liveUrl: 'https://cvdecode.vercel.app/',
     githubUrl: 'https://github.com/rohitmore07/CVDecode',
-    tags: ["React.js, Typescript","Bun","Express","PostgreSQL","Prisma","Redis","BullMQ","Clerk","Gemini API"],
+    tags: ["React.js", "TypeScript", "Bun", "Express", "PostgreSQL", "Prisma", "Redis", "BullMQ", "Clerk", "Gemini API"],
     gradientClass: 'bg-linear-to-br from-white via-rose-400 to-slate-950',
     overlayType: 'cvdecode',
   },
 ];
 
-export type TechCategory = 'all' | 'frontend' | 'backend' | 'design' | 'tools';
+export type TechCategory = 'all' | 'frontend' | 'backend' | 'ai' | 'tools';
 
 export interface TechItem {
   name: string;
@@ -120,7 +120,7 @@ export const TECH_STACK: TechItem[] = [
   {
     name: 'Tailwind CSS',
     href: 'https://tailwindcss.com',
-    categories: ['frontend', 'design'],
+    categories: ['frontend'],
     hoverColor: 'group-hover:text-[#38BDF8]',
     iconSizeClass: 'text-[14px]',
     renderIcon: (cls) => (
@@ -132,7 +132,7 @@ export const TECH_STACK: TechItem[] = [
   {
     name: 'Framer Motion',
     href: 'https://motion.dev',
-    categories: ['frontend', 'design'],
+    categories: ['frontend'],
     hoverColor: 'group-hover:text-[#F024B6]',
     iconSizeClass: 'text-[14px]',
     renderIcon: (cls) => (
@@ -227,14 +227,51 @@ export const TECH_STACK: TechItem[] = [
     ),
   },
   {
-    name: 'Figma',
-    href: 'https://figma.com',
-    categories: ['design'],
-    hoverColor: 'group-hover:text-[#F24E1E]',
-    iconSizeClass: 'text-[13px]',
+    name: 'RAG',
+    href: 'https://en.wikipedia.org/wiki/Retrieval-augmented_generation',
+    categories: ['ai'],
+    hoverColor: 'group-hover:text-[#F59E0B]',
+    iconSizeClass: 'text-[14px]',
     renderIcon: (cls) => (
-      <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 24 24" className={cls}>
-        <path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z" />
+      // Document + magnifier (retrieval over documents)
+      <svg stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" className={cls}>
+        <path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4" />
+        <path d="M13 3l5 5v2" />
+        <path d="M13 3v5h5" />
+        <circle cx="16.5" cy="16.5" r="3" />
+        <path d="M21 21l-2.3-2.3" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Agents',
+    href: 'https://www.anthropic.com/engineering/building-effective-agents',
+    categories: ['ai'],
+    hoverColor: 'group-hover:text-[#A855F7]',
+    iconSizeClass: 'text-[14px]',
+    renderIcon: (cls) => (
+      // Robot head
+      <svg stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" className={cls}>
+        <rect x="3" y="11" width="18" height="10" rx="2" />
+        <circle cx="12" cy="5" r="2" />
+        <path d="M12 7v4" />
+        <path d="M8 16h.01" />
+        <path d="M16 16h.01" />
+      </svg>
+    ),
+  },
+  {
+    name: 'pgvector',
+    href: 'https://github.com/pgvector/pgvector',
+    categories: ['ai', 'backend'],
+    hoverColor: 'group-hover:text-[#336791]',
+    iconSizeClass: 'text-[14px]',
+    renderIcon: (cls) => (
+      // Database cylinder
+      <svg stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" className={cls}>
+        <ellipse cx="12" cy="5" rx="8" ry="3" />
+        <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+        <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
       </svg>
     ),
   },
@@ -312,6 +349,19 @@ export const OPEN_SOURCE_CONTRIBUTIONS: { org: string; prs: OpenSourcePR[] }[] =
   {
     org: 'Concord AI',
     prs: [
+      {
+        repo: 'Get-Concord-AI/concord-mcp',
+        prNumber: '#393',
+        title: 'feat: record parent agent for spawned agents (#359)',
+        url: 'https://github.com/Get-Concord-AI/concord-mcp/pull/393',
+        status: 'merged',
+        details: [
+          'Added a nullable parentAgentId field to agent records to track the parent agent responsible for spawning a child agent.',
+          'Introduced database migration 021 and updated agent repository types and schemas to support persistent parent-agent relationships.',
+          'Implemented re-registration semantics where omitted parent IDs preserve existing values, while explicit null values clear the relationship.',
+          'Updated cloud agent records and database tests to handle parent-agent references, including omitted, replaced, and cleared values.'
+        ],
+      },
       {
         repo: 'Get-Concord-AI/concord-mcp',
         prNumber: '#302',
