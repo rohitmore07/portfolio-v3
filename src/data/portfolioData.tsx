@@ -359,7 +359,7 @@ export const OPEN_SOURCE_CONTRIBUTIONS: { org: string; prs: OpenSourcePR[] }[] =
           'Added a nullable parentAgentId field to agent records to track the parent agent responsible for spawning a child agent.',
           'Introduced database migration 021 and updated agent repository types and schemas to support persistent parent-agent relationships.',
           'Implemented re-registration semantics where omitted parent IDs preserve existing values, while explicit null values clear the relationship.',
-          'Updated cloud agent records and database tests to handle parent-agent references, including omitted, replaced, and cleared values.'
+          'Updated cloud agent records and database tests to handle parent-agent references, including omitted, replaced and cleared values.'
         ],
       },
       {
@@ -403,8 +403,21 @@ export const OPEN_SOURCE_CONTRIBUTIONS: { org: string; prs: OpenSourcePR[] }[] =
           'Updated app scripting documentation and added tests covering variable removal, missing keys, and collection isolation.'
         ],
       },
-    ],
-  },
+    {
+      repo: 'usebruno/bruno',
+      prNumber: '#9813',
+      title: 'fix(json-body): highlight the whole line of JSON syntax errors',
+      url: 'https://github.com/usebruno/bruno/pull/9813',
+      status: 'open',
+      details: [
+        'Fixed JSON syntax error highlighting by extending zero-width lint annotations to cover the entire line containing the error.',
+        'Introduced a dedicated JSON lint utility with support for Bruno variable placeholders and JSON comments, preserving existing parsing behavior.',
+        'Added comprehensive unit tests for valid JSON, syntax errors, blank lines, trailing newline errors, comments, and variable placeholders.',
+        'Improved editor feedback with theme-aware red wavy underlines and subtle error-line background highlighting.'
+      ],
+    },
+  ],
+},
   {
     org: 'Figranium',
     prs: [

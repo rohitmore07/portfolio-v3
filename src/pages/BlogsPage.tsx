@@ -27,15 +27,15 @@ export const BlogsPage: React.FC<SubPageProps> = ({ onNavigate }) => {
             <div className="relative w-full aspect-16/10 rounded-lg overflow-hidden bg-neutral-950 border border-white/5 dark:border-neutral-200/90">
               <img
                 alt="All About Threejs"
-                src="/blogs/redis.png"
+                src="/public/threejs.png"
                 className="object-cover w-full h-full"
               />
               <div className="absolute top-2 left-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded-full text-[9px] font-mono text-white flex items-center gap-1.5 border border-white/10 shadow-sm">
-                <span className="size-1.5 rounded-full bg-red-500" /> Redis
+                <span className="size-1.5 rounded-full bg-red-500" /> Three.js
               </div>
             </div>
             <div className="flex items-center justify-between mt-2 px-1 text-[11px] font-mono text-neutral-400 dark:text-neutral-600">
-              <span className="text-neutral-300 dark:text-neutral-900 font-medium">Medium</span>
+              <span className="text-neutral-300 dark:text-neutral-900 font-medium">Hashnode</span>
               <span className="text-emerald-400 dark:text-emerald-600 font-semibold">Read ↗</span>
             </div>
           </div>
@@ -89,7 +89,7 @@ export const BlogsPage: React.FC<SubPageProps> = ({ onNavigate }) => {
               Blogs
             </h1>
             <p className="text-neutral-500 text-sm leading-relaxed max-w-180">
-              Writing about UI, software engineering, and building things.
+              Writing about software engineering, AI and building things.
             </p>
           </div>
         </motion.div>
@@ -143,9 +143,7 @@ export const BlogsPage: React.FC<SubPageProps> = ({ onNavigate }) => {
 
             {expanded && (
               <p className="mt-3 text-xs sm:text-sm text-neutral-400 dark:text-neutral-600 font-inter leading-relaxed">
-                A deep-dive guide into in-memory data structures, single-threaded event loops,
-                persistence strategies (RDB vs AOF), eviction policies, and production caching
-                patterns.
+                An in-depth guide to Three.js, exploring 3D graphics on the weband interactive 3D experiences.
               </p>
             )}
           </article>

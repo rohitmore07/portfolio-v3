@@ -682,13 +682,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             >
               <path d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-32 0-32 0-72zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-32 0-32 0-72z" />
             </svg>
-            <p className="font-inter text-[20px] md:text-[30px] text-center italic font-normal tracking-wide leading-relaxed text-neutral-300 dark:text-neutral-700 max-w-xl px-2">
-              “As long as I’m alive, there are infinite chances!”
+            <p className="font-inter text-[10px] md:text-[20px] text-center italic font-normal tracking-wide leading-relaxed text-neutral-300 dark:text-neutral-700 max-w-xl px-2">
+              “The only way to do great work is to love what you do. If you haven't found it yet, keep looking. Don't settle.”
             </p>
             <div className="flex items-center gap-3 w-full justify-center mt-2">
               <div className="h-[1px] w-8 bg-neutral-800 dark:bg-neutral-300" />
-              <span className="font-mono text-[10px] tracking-[0.25em] font-bold text-neutral-500 dark:text-neutral-400 uppercase">
-                Monkey D. Luffy
+              <span className="font-mono text-[15px] tracking-[0.40em] font-bold text-neutral-500 dark:text-neutral-400 uppercase">
+                STEVE JOBS
               </span>
               <div className="h-[1px] w-8 bg-neutral-800 dark:bg-neutral-300" />
             </div>

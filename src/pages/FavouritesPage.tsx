@@ -63,7 +63,7 @@ const ANIME = [
   {
     title: 'Vinland Saga',
     creator: 'Creator: Makoto Yukimura',
-    desc: 'An epic Viking saga detailing vengeance, honor, and the search for a land without war.',
+    desc: 'An epic Viking saga detailing vengeance, honor and the search for a land without war.',
   },
   {
     title: 'Blue Lock',
@@ -122,7 +122,7 @@ export const FavouritesPage: React.FC<SubPageProps> = ({ onNavigate }) => {
               Favourites
             </h1>
             <p className="text-neutral-500 text-sm">
-              A curated archive of my personal sketches, favorite movies, television series, and
+              A curated archive of my favorite movies, series and
               anime.
             </p>
           </div>

@@ -59,8 +59,8 @@ export const ProjectsPage: React.FC<SubPageProps> = ({ onNavigate }) => {
             <h1 className="font-instrument text-4xl md:text-5xl text-white dark:text-black tracking-tight">
               Projects
             </h1>
-            <p className="text-neutral-500 text-sm">
-              A curated showcase of my projects and designs.
+            <p className="text-neutral-500 text-sm mt-2">
+              Things I've built along the way, shaped by curiosity, AI and a focus on building things that actually work and mean something.
             </p>
           </div>
         </motion.div>
