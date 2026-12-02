@@ -383,7 +383,7 @@ export const OPEN_SOURCE_CONTRIBUTIONS: { org: string; prs: OpenSourcePR[] }[] =
         details: [
           'Added Qwen Code CLI integration to Concord with dedicated harness configuration and version detection.',
           'Implemented automatic MCP server registration in .qwen/settings.json while preserving existing settings.',
-          'Added adapter status detection and tests for Qwen installation, configuration, and registration.'
+          'Added adapter status detection and tests for Qwen installation, configuration and registration.'
         ],
       },
     ],
@@ -400,7 +400,7 @@ export const OPEN_SOURCE_CONTRIBUTIONS: { org: string; prs: OpenSourcePR[] }[] =
         details: [
           'Extended the Bruno Apps context API with runtime.unset() to remove previously stored runtime variables.',
           'Implemented variable removal across request-level and collection-level apps using Redux state management.',
-          'Updated app scripting documentation and added tests covering variable removal, missing keys, and collection isolation.'
+          'Updated app scripting documentation and added tests covering variable removal, missing keys and collection isolation.'
         ],
       },
     {
@@ -412,7 +412,7 @@ export const OPEN_SOURCE_CONTRIBUTIONS: { org: string; prs: OpenSourcePR[] }[] =
       details: [
         'Fixed JSON syntax error highlighting by extending zero-width lint annotations to cover the entire line containing the error.',
         'Introduced a dedicated JSON lint utility with support for Bruno variable placeholders and JSON comments, preserving existing parsing behavior.',
-        'Added comprehensive unit tests for valid JSON, syntax errors, blank lines, trailing newline errors, comments, and variable placeholders.',
+        'Added comprehensive unit tests for valid JSON, syntax errors, blank lines, trailing newline errors, comments and variable placeholders.',
         'Improved editor feedback with theme-aware red wavy underlines and subtle error-line background highlighting.'
       ],
     },
@@ -429,7 +429,7 @@ export const OPEN_SOURCE_CONTRIBUTIONS: { org: string; prs: OpenSourcePR[] }[] =
         status: 'merged',
         details: [
           'Implemented optional TOTP-based two-factor authentication with authenticator app enrollment and secure login verification.',
-          'Added single-use recovery codes, replay protection, failed-attempt lockouts, and account recovery workflows.',
+          'Added single-use recovery codes, replay protection, failed-attempt lockouts and account recovery workflows.',
           'Implemented encrypted authenticator secret storage using MASTER_KEY and added comprehensive authentication tests.'
         ],
       },
@@ -447,7 +447,7 @@ export const OPEN_SOURCE_CONTRIBUTIONS: { org: string; prs: OpenSourcePR[] }[] =
         details: [
           'Introduced priced expertise topics on public profile cards with support for multiple currency formats.',
           'Built reusable HelpChip components that display service pricing and link directly to the owner’s booking page.',
-          'Added price parsing, validation, and profile-quality handling while preserving existing unpriced topics.'
+          'Added price parsing, validation and profile-quality handling while preserving existing unpriced topics.'
         ],
       },
     ],

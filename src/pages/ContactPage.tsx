@@ -1,5 +1,7 @@
+
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import emailjs from '@emailjs/browser';
 import { RoutePath } from '../components/Navbar';
 import { playPopSound } from '../utils/sound';
 
@@ -12,16 +14,45 @@ export const ContactPage: React.FC<SubPageProps> = ({ onNavigate }) => {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    playPopSound(880, 0.08);
-    setSubmitted(true);
-    setTimeout(() => {
+
+    if (isSending) return;
+
+    setIsSending(true);
+    setError('');
+    setSubmitted(false);
+    console.log(
+  'EmailJS Public Key:',
+  import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+);
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          from_name: name,
+          from_email: email,
+          message: message,
+        },
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      );
+
+      playPopSound(880, 0.08);
+
+      setSubmitted(true);
       setName('');
       setEmail('');
       setMessage('');
-    }, 400);
+    } catch (err) {
+      console.error('EmailJS submission failed:', err);
+      setError('Something went wrong. Please try again.');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -76,12 +107,17 @@ export const ContactPage: React.FC<SubPageProps> = ({ onNavigate }) => {
       >
         <div className="mb-10 gap-1 flex flex-col">
           <h1 className="font-instrument text-4xl md:text-5xl text-white dark:text-black tracking-tight">
-            Let&apos;s Connect
+            Let's Connect
           </h1>
-          <p className="font-inter text-neutral-500">Let’s talk about your next project</p>
+          <p className="font-inter text-neutral-500">
+            Let’s talk about your next project
+          </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-6 w-full">
+        <form
+          onSubmit={handleSubmit}
+          className="flex flex-col gap-6 w-full"
+        >
           <div className="flex flex-col gap-1.5 w-full">
             <label className="text-[10px] tracking-widest text-neutral-500 dark:text-neutral-400 uppercase font-mono">
               Name
@@ -127,12 +163,19 @@ export const ContactPage: React.FC<SubPageProps> = ({ onNavigate }) => {
           <div className="flex flex-col items-start gap-2">
             <button
               type="submit"
-              className="group relative overflow-hidden flex items-center justify-center gap-2 cursor-pointer w-full md:w-48 h-11 bg-white dark:bg-black text-[#0F0E0E] dark:text-white border border-transparent rounded-full shadow-[0_4px_14px_rgba(255,255,255,0.06)] dark:shadow-[0_4px_14px_rgba(0,0,0,0.08)] hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 mt-4 self-start"
+              disabled={isSending}
+              className="group relative overflow-hidden flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 w-full md:w-48 h-11 bg-white dark:bg-black text-[#0F0E0E] dark:text-white border border-transparent rounded-full shadow-[0_4px_14px_rgba(255,255,255,0.06)] dark:shadow-[0_4px_14px_rgba(0,0,0,0.08)] hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 mt-4 self-start"
             >
               <div className="absolute inset-0 w-[60%] h-full bg-gradient-to-r from-transparent via-black/10 dark:via-white/20 to-transparent -skew-x-[25deg] -translate-x-[180%] group-hover:translate-x-[280%] transition-transform duration-[700ms] ease-out pointer-events-none" />
+
               <span className="text-base tracking-tight font-semibold relative z-10 font-sans">
-                {submitted ? 'Message Sent ✓' : 'Send Message'}
+                {isSending
+                  ? 'Sending...'
+                  : submitted
+                    ? 'Message Sent ✓'
+                    : 'Send Message'}
               </span>
+
               <svg
                 stroke="currentColor"
                 fill="currentColor"
@@ -151,6 +194,13 @@ export const ContactPage: React.FC<SubPageProps> = ({ onNavigate }) => {
                 />
               </svg>
             </button>
+
+            {error && (
+              <p className="text-xs font-mono text-red-400 mt-2">
+                {error}
+              </p>
+            )}
+
             {submitted && (
               <p className="text-xs font-mono text-emerald-400 dark:text-emerald-600 mt-2">
                 Thanks for reaching out! Rohit will get back to you soon.

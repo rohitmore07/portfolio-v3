@@ -57,6 +57,14 @@
     cursor: url('/cursor.svg') 16 16, auto !important;
   }
 
+  html.dark,
+  html.dark body,
+  html.dark body *,
+  html.dark body *::before,
+  html.dark body *::after {
+    cursor: url('/cursor-dark.svg') 16 16, auto !important;
+  }
+
   input,
   textarea,
   [contenteditable='true'],
