@@ -37,6 +37,11 @@ const MOVIES = [
     creator: 'Dir. Christopher Nolan',
     desc: 'A skilled thief who steals secrets through dream-sharing technology is given a chance to erase his past by planting an idea in someone\'s mind.',
   },
+  {
+  title: 'Arrival',
+  creator: 'Dir. Denis Villeneuve',
+  desc: 'A linguist deciphers an alien language to uncover the purpose behind their arrival.',
+  },
 ];
 
 const ANIME = [
@@ -68,7 +73,7 @@ const ANIME = [
   {
     title: 'Blue Lock',
     creator: 'Creator: Muneyuki Kaneshiro',
-    desc: 'A group of Japan’s most ambitious young strikers compete in an intense program to become the world’s greatest footballer.git add .',
+    desc: 'A group of Japan’s most ambitious young strikers compete in an intense program to become the world’s greatest footballer.',
   },
 ];
 

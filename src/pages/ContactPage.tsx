@@ -172,7 +172,7 @@ export const ContactPage: React.FC<SubPageProps> = ({ onNavigate }) => {
                 {isSending
                   ? 'Sending...'
                   : submitted
-                    ? 'Message Sent ✓'
+                    ? 'Message Sent'
                     : 'Send Message'}
               </span>
 
