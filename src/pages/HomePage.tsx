@@ -145,8 +145,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       try {
         const stored = localStorage.getItem('roworks_view_count');
         const hasVisited = sessionStorage.getItem('has-visited-portfolio');
-        let count = stored ? parseInt(stored, 10) : 1023;
-        if (Number.isNaN(count) || count < 1023) count = 1023;
+        let count = stored ? parseInt(stored, 10) : 2076;
+        if (Number.isNaN(count) || count < 2076) count = 2076;
         if (!hasVisited) {
           count += 1;
           localStorage.setItem('roworks_view_count', String(count));
@@ -154,7 +154,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         }
         setViewCount(count);
       } catch {
-        setViewCount(1024);
+        setViewCount(2077);
       }
     }, 280);
     return () => clearTimeout(timer);
