@@ -499,7 +499,7 @@ export const FAVOURITE_BOOKS: BookItem[] = [
   { title: 'Red Rising', author: 'Pierce Brown', bgClass: 'bg-[#2B1515]', textClass: 'text-rose-100' },
   { title: 'The Courage to Be Disliked', author: 'Ichiro Kishimi & Fumitake Koga', bgClass: 'bg-[#1A2228]', textClass: 'text-sky-100' },
   { title: 'Meditations', author: 'Marcus Aurelius', bgClass: 'bg-[#23211C]', textClass: 'text-amber-100' },
-  { title: 'Crime and Punishment', author: 'Fyodor Dostoevsky', bgClass: 'bg-[#19191B]', textClass: 'text-neutral-200' },
+  { title: 'The 48 Laws of Power', author: 'Robert Greene', bgClass: 'bg-[#19191B]', textClass: 'text-neutral-200' },
   { title: 'The Rudest Book Ever', author: 'Shwetabh Gangwar', bgClass: 'bg-[#241D26]', textClass: 'text-purple-100' },
   { title: 'The Old Man and the Sea', author: 'Ernest Hemingway', bgClass: 'bg-[#172426]', textClass: 'text-teal-100' },
 ];
