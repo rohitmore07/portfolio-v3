@@ -185,7 +185,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             width={800}
             height={200}
             className="w-full h-full object-cover rounded-xs"
-            src="/banner.gif"
+            src="/banner2.jpg"
           />
         </motion.div>
 
