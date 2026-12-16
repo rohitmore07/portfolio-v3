@@ -1,26 +1,49 @@
+
 import React from 'react';
 import { ProjectItem } from '../data/portfolioData';
 
-interface ProjectCardProps {
+export const ProjectCard: React.FC<{
   project: ProjectItem;
   borderClassName?: string;
-}
-
-export const ProjectCard: React.FC<ProjectCardProps> = ({
+}> = ({
   project,
   borderClassName = 'border-b border-dashed border-[#272727] dark:border-neutral-200',
 }) => {
+  const isUniStore = project.overlayType === 'unistore';
+
   return (
     <div
       className={`w-full h-auto min-h-110 ${borderClassName} flex p-3 flex-col justify-start transition-all duration-300`}
     >
       <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
         <div
-          className={`w-full -mr-3 h-58 rounded-md bg-neutral-900 dark:bg-neutral-200 cursor-pointer overflow-hidden relative group ${project.gradientClass} transition-colors duration-900`}
+          className={`w-full -mr-3 h-58 rounded-md ${
+            isUniStore
+              ? 'bg-[#8B5CF6]'
+              : 'bg-neutral-900 dark:bg-neutral-200'
+          } cursor-pointer overflow-hidden relative group ${
+            project.gradientClass
+          } transition-colors duration-900`}
         >
           {/* Custom Interactive Hover Overlay per Project */}
+
           {project.overlayType === 'orgwise' && (
             <div className="absolute -right-20 top-8 rotate-45 overflow-hidden h-10 z-10">
+            </div>
+          )}
+
+          {isUniStore && (
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+              <div className="absolute inset-0 border border-violet-300 ring-1 ring-violet-300/20" />
+              <div className="absolute -top-0.5 -left-0.5 size-1.5 bg-white dark:bg-black border border-violet-500" />
+              <div className="absolute -top-0.5 -right-0.5 size-1.5 bg-white dark:bg-black border border-violet-500" />
+              <div className="absolute -bottom-0.5 -left-0.5 size-1.5 bg-white dark:bg-black border border-violet-500" />
+              <div className="absolute -bottom-0.5 -right-0.5 size-1.5 bg-white dark:bg-black border border-violet-500" />
+              <div className="absolute top-0 left-0 bg-violet-600 text-white font-mono text-[9px] px-2 py-0.5 rounded-br-xs font-semibold tracking-wide select-none flex items-center gap-1.5">
+                <span>sdk</span>
+                <span className="text-white/60">·</span>
+                <span className="text-white/90">unified storage</span>
+              </div>
             </div>
           )}
 
@@ -85,7 +108,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           {/* Screenshot Card */}
           <div
             className={`border-5 ${
-              project.overlayType === 'orgwise' ? 'border-white/30' : 'border-white/20'
+              project.overlayType === 'orgwise'
+                ? 'border-white/30'
+                : 'border-white/20'
             } absolute rounded-xl -right-13 ${
               project.overlayType === 'wayfarer'
                 ? '-bottom-10 group-hover:-right-10 group-hover:-bottom-7'
@@ -140,7 +165,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
 
           <div className="flex justify-end items-center gap-1">
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} live website`}>
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} live website`}
+            >
               <div className="rounded-md size-10 flex cursor-pointer justify-center items-center hover:bg-white/4 dark:hover:bg-black/4 transition-all duration-100 text-neutral-500 hover:text-white dark:hover:text-black">
                 <svg
                   stroke="currentColor"

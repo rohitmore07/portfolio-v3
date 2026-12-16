@@ -10,10 +10,23 @@ export interface ProjectItem {
   githubUrl?: string;
   tags: string[];
   gradientClass: string;
-  overlayType: 'orgwise' | 'prsnclink' | 'cvdecode' | 'wayfarer';
+  overlayType: 'orgwise' | 'prsnclink' | 'cvdecode' | 'wayfarer' | 'unistore';
 }
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'unistore',
+    title: 'Unistore SDK',
+    tagline: 'A single API for all your cloud storage needs.',
+    description:
+      '☁️ A unified TypeScript SDK for interacting with multiple cloud storage providers through one consistent API. Upload, download, manage and migrate files across AWS S3, Cloudflare R2, Google Cloud Storage and Azure Blob Storage without vendor lock-in.',
+    image: '/unistore.png',
+    liveUrl: 'https://unistore-sdk.vercel.app/',
+    githubUrl: 'https://github.com/rohitmore07/unistore-sdk',
+    tags: ["TypeScript", "Node.js", "Zod", "AWS SDK v3","React", "Next.js", "CSS", "Fumadocs UI", "MCP", "pnpm", "Turborepo", "GitHub Actions"],
+    gradientClass: 'bg-linear-to-br from-white via-purple-400 to-slate-950',
+    overlayType: 'cvdecode',
+  },
   {
     id: 'wayfarer',
     title: 'Wayfarer AI',
