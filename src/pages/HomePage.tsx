@@ -233,7 +233,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </svg>
               </button>
 
-              <p className="font-instrument text-[23px] sm:text-4xl text-[#BBD0F4] dark:text-black leading-none truncate max-w-full">
+              <p className="font-instrument text-[23px] sm:text-4xl text-[#BBD0F4] dark:text-black leading-none whitespace-nowrap">
                 Roheet More
               </p>
 
@@ -248,7 +248,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
             {/* Live Visitor Counter */}
             <div className="flex shrink-0">
-              <div className="h-30 w-auto pr-7 pt-2">
+              <div className="h-30 w-auto pr-2 sm:pr-7 pt-2">
                 <div className="flex gap-1 items-center text-neutral-600 dark:text-neutral-500 cursor-default overflow-hidden">
                   <svg
                     stroke="currentColor"
@@ -665,7 +665,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
         </motion.div>
 
-        {/* Monkey D. Luffy Quote Section */}
+        {/* Steve Jobs Quote Section */}
         <motion.div
           variants={riseVariants}
           className="w-full min-h-55 px-3 mt-4 md:mt-10 flex justify-center"
