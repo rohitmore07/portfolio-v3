@@ -23,7 +23,7 @@ export const PROJECTS: ProjectItem[] = [
     image: '/unistore.png',
     liveUrl: 'https://unistore-sdk.vercel.app/',
     githubUrl: 'https://github.com/rohitmore07/unistore-sdk',
-    tags: ["TypeScript", "Node.js", "Zod", "AWS SDK v3","React", "Next.js", "CSS", "Fumadocs UI", "MCP", "pnpm", "Turborepo", "GitHub Actions"],
+    tags: ["TypeScript", "Node.js", "Zod", "AWS SDK v3", "React", "Next.js", "CSS", "Fumadocs UI", "MCP", "pnpm", "Turborepo", "GitHub Actions"],
     gradientClass: 'bg-linear-to-br from-white via-purple-400 to-slate-950',
     overlayType: 'cvdecode',
   },
@@ -402,6 +402,23 @@ export const OPEN_SOURCE_CONTRIBUTIONS: { org: string; prs: OpenSourcePR[] }[] =
     ],
   },
   {
+    org: 'ManuFact',
+    prs: [
+      {
+        repo: 'mcp-use/mcp-use',
+        prNumber: '#3330',
+        title: 'fix(client): count elicitation string length in code points',
+        url: 'https://github.com/mcp-use/mcp-use/pull/3330',
+        status: 'open',
+        details: [
+          'Fixed elicitation string length validation to count Unicode code points instead of UTF-16 code units, as required by JSON Schema.',
+          'Added a checkStringLengths() helper using Array.from(value).length to correctly validate minLength and maxLength constraints.',
+          'Added regression tests covering emoji, ASCII strings, mixed characters, non-string values and schemas without length constraints.'
+        ],
+      },
+    ],
+  },
+  {
     org: 'Bruno',
     prs: [
       {
@@ -416,21 +433,21 @@ export const OPEN_SOURCE_CONTRIBUTIONS: { org: string; prs: OpenSourcePR[] }[] =
           'Updated app scripting documentation and added tests covering variable removal, missing keys and collection isolation.'
         ],
       },
-    {
-      repo: 'usebruno/bruno',
-      prNumber: '#9813',
-      title: 'fix(json-body): highlight the whole line of JSON syntax errors',
-      url: 'https://github.com/usebruno/bruno/pull/9813',
-      status: 'open',
-      details: [
-        'Fixed JSON syntax error highlighting by extending zero-width lint annotations to cover the entire line containing the error.',
-        'Introduced a dedicated JSON lint utility with support for Bruno variable placeholders and JSON comments, preserving existing parsing behavior.',
-        'Added comprehensive unit tests for valid JSON, syntax errors, blank lines, trailing newline errors, comments and variable placeholders.',
-        'Improved editor feedback with theme-aware red wavy underlines and subtle error-line background highlighting.'
-      ],
-    },
-  ],
-},
+      {
+        repo: 'usebruno/bruno',
+        prNumber: '#9813',
+        title: 'fix(json-body): highlight the whole line of JSON syntax errors',
+        url: 'https://github.com/usebruno/bruno/pull/9813',
+        status: 'open',
+        details: [
+          'Fixed JSON syntax error highlighting by extending zero-width lint annotations to cover the entire line containing the error.',
+          'Introduced a dedicated JSON lint utility with support for Bruno variable placeholders and JSON comments, preserving existing parsing behavior.',
+          'Added comprehensive unit tests for valid JSON, syntax errors, blank lines, trailing newline errors, comments and variable placeholders.',
+          'Improved editor feedback with theme-aware red wavy underlines and subtle error-line background highlighting.'
+        ],
+      },
+    ],
+  },
   {
     org: 'Figranium',
     prs: [
