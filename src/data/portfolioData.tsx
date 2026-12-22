@@ -358,8 +358,11 @@ export interface OpenSourcePR {
   details: string[];
 }
 
-export const OPEN_SOURCE_CONTRIBUTIONS: { org: string; prs: OpenSourcePR[] }[] = [
-  {
+export const OPEN_SOURCE_CONTRIBUTIONS: {
+  org: string;
+  ycBacked?: boolean;
+  prs: OpenSourcePR[];
+}[] = [  {
     org: 'Concord AI',
     prs: [
       {
@@ -402,7 +405,8 @@ export const OPEN_SOURCE_CONTRIBUTIONS: { org: string; prs: OpenSourcePR[] }[] =
     ],
   },
   {
-    org: 'ManuFact',
+    org: 'Manufact',
+    ycBacked: true,
     prs: [
       {
         repo: 'mcp-use/mcp-use',

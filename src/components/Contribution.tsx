@@ -23,8 +23,18 @@ export const Contribution: React.FC = () => {
           className="w-full flex flex-col"
         >
           <h2 className="font-instrument text-1xl md:text-2xl text-white dark:text-black mt-2 mb-4 flex items-center gap-2 pb-2 border-b border-dashed border-[#272727] dark:border-neutral-200">
-            <span className="text-neutral-500">•</span>{group.org}
-          </h2>
+  <span className="text-neutral-500">•</span>
+  <span>{group.org}</span>
+
+  {group.ycBacked && (
+  <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 px-2 py-0.5 font-inter text-[10px] md:text-[11px] font-medium tracking-wide text-orange-400">
+    <span className="flex h-3.5 w-3.5 items-center justify-center rounded-[2px] bg-[#F26522] text-[9px] font-bold text-white">
+      Y
+    </span>
+    YC-backed
+  </span>
+)}
+</h2>
 
           <div className="flex flex-col w-full">
             {group.prs.map((pr, idx) => {
