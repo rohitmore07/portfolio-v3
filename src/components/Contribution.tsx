@@ -23,18 +23,18 @@ export const Contribution: React.FC = () => {
           className="w-full flex flex-col"
         >
           <h2 className="font-instrument text-1xl md:text-2xl text-white dark:text-black mt-2 mb-4 flex items-center gap-2 pb-2 border-b border-dashed border-[#272727] dark:border-neutral-200">
-  <span className="text-neutral-500">•</span>
-  <span>{group.org}</span>
+            <span className="text-neutral-500">•</span>
+            <span>{group.org}</span>
 
-  {group.ycBacked && (
-  <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 px-2 py-0.5 font-inter text-[10px] md:text-[11px] font-medium tracking-wide text-orange-400">
-    <span className="flex h-3.5 w-3.5 items-center justify-center rounded-[2px] bg-[#F26522] text-[9px] font-bold text-white">
-      Y
-    </span>
-    YC-backed
-  </span>
-)}
-</h2>
+            {group.ycBacked && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 px-2 py-0.5 font-inter text-[10px] md:text-[11px] font-medium tracking-wide text-orange-400">
+                <span className="flex h-3.5 w-3.5 items-center justify-center rounded-[2px] bg-[#F26522] text-[9px] font-bold text-white">
+                  Y
+                </span>
+                YC-backed
+              </span>
+            )}
+          </h2>
 
           <div className="flex flex-col w-full">
             {group.prs.map((pr, idx) => {
@@ -45,9 +45,8 @@ export const Contribution: React.FC = () => {
               return (
                 <div
                   key={key}
-                  className={`w-full py-5 flex flex-col justify-start transition-all duration-300 border-dashed border-[#272727] dark:border-neutral-200 ${
-                    isLast ? '' : 'border-b'
-                  }`}
+                  className={`w-full py-5 flex flex-col justify-start transition-all duration-300 border-dashed border-[#272727] dark:border-neutral-200 ${isLast ? '' : 'border-b'
+                    }`}
                 >
                   <div className="flex items-start justify-between w-full gap-4">
                     <div className="flex items-start gap-3 flex-1 min-w-0">
@@ -135,9 +134,8 @@ export const Contribution: React.FC = () => {
                         fill="currentColor"
                         strokeWidth="0"
                         viewBox="0 0 512 512"
-                        className={`text-base md:text-lg transition-transform duration-200 ${
-                          isOpen ? 'rotate-180' : 'rotate-0'
-                        }`}
+                        className={`text-base md:text-lg transition-transform duration-200 ${isOpen ? 'rotate-180' : 'rotate-0'
+                          }`}
                         height="1em"
                         width="1em"
                       >
