@@ -10,7 +10,7 @@ const MOVIES = [
   {
     title: 'Interstellar',
     creator: 'Dir. Christopher Nolan',
-    desc: 'A journey through space and time to save humanity.',
+    desc: 'The story of a former pilot who travels through a wormhole in search of a new home for humanity.',
   },
   {
     title: 'Oppenheimer',
@@ -28,14 +28,14 @@ const MOVIES = [
     desc: 'An astronaut becomes stranded on Mars and must rely on his ingenuity to survive.',
   },
   {
-    title: 'The Backrooms',
-    creator: 'Dir. Kane Parsons',
-    desc: 'A young cameraman accidentally falls into a surreal, infinite maze of empty office rooms.',
+    title: 'The Imitation Game',
+    creator: 'Dir. Morten Tyldum',
+    desc: 'A brilliant mathematician races to crack the Enigma code and change the course of World War II.',
   },
   {
     title: 'Inception',
     creator: 'Dir. Christopher Nolan',
-    desc: 'A skilled thief who steals secrets through dream-sharing technology is given a chance to erase his past by planting an idea in someone\'s mind.',
+    desc: 'A skilled thief enters people’s dreams to steal secrets and is given one final mission : to plant an idea.',
   },
   {
   title: 'Arrival',
