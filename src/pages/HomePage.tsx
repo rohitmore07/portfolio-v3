@@ -234,7 +234,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </button>
 
               <p className="font-instrument text-[23px] sm:text-4xl text-[#BBD0F4] dark:text-black leading-none whitespace-nowrap">
-                Roheet More
+                Roheet {' '}More
               </p>
 
               <div className="font-inter mt-1">
